@@ -75,6 +75,22 @@ Download the app for your device from the `desktop-v*` releases on [GitHub Relea
 
 Prefer a browser or terminal? Every host serves the full **Web UI** on port `:8787`, and the standalone terminal **TUI** (`eta`) gives you full control from the shell. Desktop (`.dmg`, `.zip`, `.tar.gz`) and Android apps also receive signed **in-app / OTA updates** under **Settings → Update**.
 
+### Terminal app and host — one command
+
+For Linux x64, macOS arm64 and Windows x64. It puts the terminal app `eta` and `eta-host` into `~/.eta/bin`, checked against the release's `SHA256SUMS`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/0xfe-project/eta/main/scripts/install/install.sh | sh -s -- --rc
+```
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/0xfe-project/eta/main/scripts/install/install.ps1))) -Rc
+```
+
+These take the newest RC, as recommended above. [docs/release.md](docs/release.md#terminal-app-and-install-scripts) has the commands for the stable release, which carries `eta` from v0.6.0 on, and the other options.
+
+An `eta-host` already there is not replaced: upgrade it with `eta-host upgrade`.
+
 ### Option 3 — Always-On Host (24/7 fleets & multi-device access)
 
 `eta-host` is a single self-contained binary on [GitHub Releases](https://github.com/0xfe-project/eta/releases) that serves the Web UI, runs agent sessions, and stores everything in `~/.eta`. During our rapid iteration phase, grab the newest **`v*-rc.*`** host release (stable releases remain at [Latest Releases](https://github.com/0xfe-project/eta/releases/latest) if you specifically want stable):
